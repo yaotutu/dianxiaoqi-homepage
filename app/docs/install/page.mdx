@@ -1,3 +1,14 @@
+export function AnchorHeading({ id, children }) {
+  return (
+    <h2
+      id={id}
+      className="scroll-mt-24 mt-10 mb-3 border-t border-border pt-8 text-2xl font-semibold tracking-normal text-foreground"
+    >
+      {children}
+    </h2>
+  );
+}
+
 # 安装店小七
 
 店小七不依赖 Chrome 应用商店。推荐使用店小七更新器完成首次安装和后续更新；如果你的网络或系统环境不适合运行更新器，也可以下载 ZIP 安装包手动加载扩展。
@@ -8,7 +19,7 @@
 - 确认浏览器允许开启开发者模式。
 - 准备微信小店的 AppID 和 AppSecret，用于首次配置店铺账号。
 
-<h2 id="updater">更新器安装</h2>
+<AnchorHeading id="updater">更新器安装</AnchorHeading>
 
 1. 点击页面中的“下载店小七更新器”。
 2. 运行更新器，并按提示选择安装店小七扩展。
@@ -17,7 +28,7 @@
 
 > 推荐大多数用户使用更新器。它会减少手动解压、选择目录和版本替换带来的错误。
 
-<h2 id="zip">ZIP 手动安装</h2>
+<AnchorHeading id="zip">ZIP 手动安装</AnchorHeading>
 
 1. 点击“下载 ZIP 安装包”。
 2. 解压 ZIP 文件到一个固定目录，例如 `D:\dianxiaoqi-extension`。
@@ -28,7 +39,7 @@
 
 手动安装时不要删除解压目录。浏览器会从这个目录读取扩展文件，删除目录会导致扩展无法继续加载。
 
-<h2 id="first-config">首次配置</h2>
+<AnchorHeading id="first-config">首次配置</AnchorHeading>
 
 安装完成后，点击浏览器工具栏中的店小七图标，进入店小七工作台。
 
@@ -39,7 +50,7 @@
 3. 填写店铺名称、AppID 和 AppSecret。
 4. 保存后进入需要使用的功能模块。
 
-<h2 id="troubleshooting">常见问题</h2>
+<AnchorHeading id="troubleshooting">常见问题</AnchorHeading>
 
 ### 浏览器提示无法加载扩展
 
@@ -53,7 +64,7 @@
 
 打开浏览器扩展管理页，确认店小七已启用。也可以在浏览器工具栏中把店小七固定显示。
 
-<h2 id="updates">后续更新</h2>
+<AnchorHeading id="updates">后续更新</AnchorHeading>
 
 如果你使用更新器安装，后续继续通过更新器检查和安装新版本。
 
