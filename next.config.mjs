@@ -1,6 +1,8 @@
 import createMDX from "@next/mdx";
 
-const withMDX = createMDX({});
+const withMDX = createMDX({
+  extension: /\.(md|mdx)$/,
+});
 
 /** @type {import("next").NextConfig} */
 const nextConfig = {
