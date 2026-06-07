@@ -10,9 +10,14 @@ interface RevealProps {
 }
 
 export function Reveal({ children, delay = 0, className }: RevealProps) {
+  const [hasMounted, setHasMounted] = React.useState(false);
   const shouldReduceMotion = useReducedMotion();
 
-  if (shouldReduceMotion) {
+  React.useEffect(() => {
+    setHasMounted(true);
+  }, []);
+
+  if (!hasMounted || shouldReduceMotion !== false) {
     return <div className={className}>{children}</div>;
   }
 
