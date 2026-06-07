@@ -3,6 +3,7 @@
 node_modules/
 out/
 dist/
+tsconfig.tsbuildinfo
 .env*
 !.env.example
 
