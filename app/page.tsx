@@ -87,7 +87,7 @@ export default function HomePage() {
             <Badge className="mb-4">核心工作流</Badge>
             <h2 className="text-3xl font-semibold tracking-normal text-foreground">围绕微信小店日常运营设计</h2>
             <p className="mt-4 leading-8 text-muted-foreground">
-              首版官网先展示产品能力摘要。完整功能文档后续可以继续用 MDX 补充。
+              从采集、提审到订单处理，把高频操作集中到同一个工作台，帮助商家更快发现风险并完成日常运营。
             </p>
           </div>
           <div className="grid gap-4 md:grid-cols-2">
@@ -101,6 +101,13 @@ export default function HomePage() {
 
         <section className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6">
           <Separator className="mb-10" />
+          <div className="mb-8 max-w-2xl">
+            <Badge className="mb-4">运营基础</Badge>
+            <h2 className="text-3xl font-semibold tracking-normal text-foreground">支撑团队长期稳定使用</h2>
+            <p className="mt-4 leading-8 text-muted-foreground">
+              多店铺隔离、任务调度和本地扩展运行能力，让日常流程更容易被团队持续执行。
+            </p>
+          </div>
           <div className="grid gap-4 md:grid-cols-3">
             {baseFeatures.map((feature, index) => (
               <Reveal key={feature.title} delay={index * 0.05}>
