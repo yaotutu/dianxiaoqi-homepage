@@ -192,7 +192,10 @@
 2. React
 3. TypeScript
 4. MDX
-5. CSS Modules 或全局 CSS
+5. Tailwind CSS
+6. shadcn/ui
+7. lucide-react
+8. Motion，可选
 
 建议项目结构：
 
@@ -209,6 +212,7 @@ components/
   DownloadButtons.tsx
   FeatureCard.tsx
   DocsShell.tsx
+  ui/
 config/
   downloads.ts
 mdx-components.tsx
@@ -225,6 +229,78 @@ next.config.mjs
    负责首页能力卡片。
 4. `DocsShell`
    负责文档页目录和正文布局。
+
+## UI 和工具选型
+
+首版允许引入成熟 UI 工具，但目标是提升质感和交付效率，不做复杂炫技。
+
+### shadcn/ui
+
+使用 shadcn/ui 作为基础组件来源。shadcn/ui 通过 CLI 把组件代码安装到项目中，组件属于项目源码的一部分，后续可以按店小七视觉要求修改。
+
+建议初始化：
+
+```bash
+npx shadcn@latest init
+```
+
+建议首版组件：
+
+1. `button`
+2. `card`
+3. `badge`
+4. `separator`
+5. `sheet` 或 `accordion`，用于移动端文档目录
+
+设计限制：
+
+1. 只引入实际用到的组件。
+2. 组件样式必须服从本 spec 的浅色文档型视觉。
+3. 不直接套用大块营销模板，避免页面变成无差别 SaaS 模板。
+
+### Tailwind CSS
+
+使用 Tailwind CSS 管理页面样式和响应式布局。全局样式集中在 `app/globals.css`，包括字体、颜色变量、MDX 排版基础样式和页面背景。
+
+使用原则：
+
+1. 优先使用 Tailwind utility class 完成布局。
+2. 复杂重复样式可以抽为组件，不在页面中堆过长 class。
+3. MDX 正文样式通过 `mdx-components.tsx` 和全局 prose 类控制。
+4. 移动端断点必须覆盖 375px、768px、1440px。
+
+### lucide-react
+
+使用 lucide-react 作为统一图标库，用于：
+
+1. 导航和下载按钮辅助图标。
+2. 首页功能卡片图标。
+3. 文档页目录或提示块图标。
+
+使用原则：
+
+1. 不使用 emoji 作为功能图标。
+2. 图标尺寸保持统一，常用 18px、20px、24px。
+3. 装饰性图标不参与文本表达，重要含义必须有文字说明。
+
+### Motion
+
+Motion 可以作为轻量动效增强，但首版不是必须项。
+
+允许的动效：
+
+1. 首屏内容淡入。
+2. 功能卡片轻微进入动画。
+3. 按钮 hover 的透明度或颜色过渡。
+
+禁止的动效：
+
+1. 大面积视差滚动。
+2. 影响阅读的持续循环动画。
+3. 会造成布局抖动的 hover 缩放。
+4. 未处理 `prefers-reduced-motion` 的复杂位移动画。
+
+如果实现阶段发现 Motion 增加复杂度超过收益，可以只使用 CSS transition。
 
 ## SEO 和元信息
 
@@ -275,4 +351,3 @@ next.config.mjs
 5. 订单管理功能文档。
 6. 违规词检测功能文档。
 7. 下载版本列表或更新器说明页。
-
